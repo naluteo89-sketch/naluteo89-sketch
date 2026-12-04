@@ -94,6 +94,7 @@ and I keep fixing issues after release, **logging every version**.
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
 ![FFmpeg](https://img.shields.io/badge/FFmpeg-007808?style=flat-square&logo=ffmpeg&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
 
 ---
 
@@ -287,6 +288,12 @@ A cultural XR experience where generative AI turns drawings from a Unity paint a
 - 🔢 **Verifiable AI**: Move what the AI would guess into code rules, and attach evidence to answers
 - 🧪 **Decide by measurement**: Confirm results in numbers with tests and answer comparisons
 - 📝 **Improve through records**: Log symptom, cause and fix for every issue and maintenance task
+
+---
+
+## 🎓 Education
+- **Bachelor's degree in Convergence Software, Gwangju University** (4-year program) — C and Python programming, data structures, computer architecture (hardware, CPU), Linux, network architecture, IoT
+- Completed an AI training program: AI concepts, Python & machine learning, vibe coding (2026.08–09)
 
 ---
 
