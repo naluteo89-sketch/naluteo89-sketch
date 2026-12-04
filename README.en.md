@@ -18,6 +18,7 @@ and I keep fixing issues after release, **logging every version**.
 |---|---|---|
 | 🛍️ [🔗 you_HOWMUCH](https://youhowmuch.beefalo-tiaki.ts.net/) | A shop built around products shown in YouTube review videos (web + app) | 13,709 products collected from 2,488 videos, list page 10.7MB → 116KB |
 | 🎬 [5·18 Insert Cut](https://kimdaun98y.notion.site/415651db82fb81e0a09ac7adc62003b8) `Work` `In progress` | Empty-classroom 4K footage with the student removed | 8,362 frames matched, flicker 0.138 → 0.116, blackboard kept pixel-identical |
+| 🎞️ [The Boy Who Draws the World](https://kimdaun98y.notion.site/42c651db82fb81269601fca236485e6c) `Work` `In progress` | ~1-minute XR opening cinematic made from 12 concept images (ComfyUI image-to-video) | ~58.7 s draft, style gap (specular) 2.7% → 0.14%, repeated scenes 9.5 s → 0 |
 | 🧴 [Beauty AI Platform](https://kimdaun98y.notion.site/40d651db82fb814484c2d8554f49d0e4) `Work` | Two AI APIs for skin analysis and cosmetic label reading | Blemish agreement (rank correlation) 0.55 → 0.78, cost cut to 1/20 |
 | 🏠 [BuBot](https://github.com/naluteo89-sketch/BuBot) ⭐ | Apartment price chatbot that shows its sources | Accuracy 80% → 100%, 191 automated tests |
 | 📰 [news_Moa](https://github.com/naluteo89-sketch/news_Moa) | Naver news sentiment and keyword analysis | 1 AI call per page, 7/7 article body extraction |
@@ -171,6 +172,24 @@ Open **Details** under each project for the background and how I solved it.
   - Measured and reduced brightness flicker and jitter in the covered area (flicker 0.138 → 0.116, jitter under 0.1px).
   - Fixed a length mismatch from stitching split clips by compositing directly onto the single original file and comparing frame counts first.
 - **Tech**: FFmpeg, ComfyUI, Python, OpenCV
+
+</details>
+
+### 🎞️ [The Boy Who Draws the World — XR Opening Cinematic](https://kimdaun98y.notion.site/42c651db82fb81269601fca236485e6c) `Work project · 2026.12–`
+
+> A generative-video piece that turns **12 concept images into a ~1-minute opening cinematic** for an XR experience, matching cuts, style and camera so it plays as one film (client withheld)
+
+<details>
+<summary><b>Details</b> · background, challenge, what I did, tech</summary>
+
+- **Background**: 12 source images with different sizes (734–1672 px), times of day and drawing styles had to become one silent draft film within a weekly reporting schedule.
+- **Challenge**: The frame grew and shrank at cut seams, the previous scene repeated for up to ~9.5 s, and pushing the style in the prompt turned frames into 3D clay.
+- **What I did**
+  - Compared real frames with the source and found the first frame was stretched while the last was cropped (28.2 dB vs 18.0 dB); unified input sizes and switched to **hard cuts between different scenes**.
+  - Matched the style by **redrawing the input images** in the style of cut 3 and compared saturation and specular ratio numerically (2.7% → 0.05–0.14%).
+  - Fixed the boy "popping" into frame with a 2-second cut that uses his image only as the last frame.
+  - Wrote a script that generates many cuts at once through the Comfy Cloud API with a single cut config (cuts.json); rebuilt the edit seven times (v10 → v16).
+- **Tech**: ComfyUI · Comfy Cloud API, image-to-video (first/last frame), Qwen Image Edit 2511, Python, FFmpeg, OpenCV
 
 </details>
 
