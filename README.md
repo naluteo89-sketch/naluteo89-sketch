@@ -299,6 +299,13 @@
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
 ![FFmpeg](https://img.shields.io/badge/FFmpeg-007808?style=flat-square&logo=ffmpeg&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
+
+---
+
+## 🎓 학력 · 교육
+- **광주대학교 융합소프트웨어학과 졸업** (4년제 학사) — C·Python 프로그래밍, 자료구조, 컴퓨터 구조(하드웨어·CPU), 리눅스, 네트워크 구조, IoT
+- AI 개념 · Python·머신러닝 · 바이브 코딩 교육 과정 수료 (2026.08 ~ 09)
 
 ---
 
