@@ -1,93 +1,78 @@
 [English](README.en.md) | **한국어**
 
-# 김다운 · AI 서비스 개발자 (신입)
+# 김다운 | AI 서비스 개발자
 
-> 생성형 AI를 **실제로 돌아가는 서비스**로 만들고, 결과는 **숫자로 검증**합니다.
+회사에서는 AI 분석 API와 생성형 영상 작업을, 개인적으로는 웹·앱 서비스를 만들어 왔습니다.
+만든 기능은 공공데이터 정답과 맞춰 보며 직접 재 보고, 사용자가 쓰는 Unity 앱으로 배포한 뒤, 쓰면서 드러난 문제를 고쳐 속도와 품질을 끌어올리는 데까지 맡았습니다. 회사 업무 5건 중 3건은 승인과 납품까지 마쳤습니다.
 
-📧 naluteo89@gmail.com · 📂 [Notion 포트폴리오](https://kimdaun98y.notion.site/3cd651db82fb801392cff0e96b79994c) · 📄 [한 장 요약 PDF](./김다운_AI서비스개발자_요약.pdf) · 🛍️ [하우머치 데모](https://youhowmuch.beefalo-tiaki.ts.net/)
-
----
-
-## ⏱ 30초 요약
-
-| 질문 | 답 |
-|---|---|
-| **무엇을 할 줄 아나?** | AI 챗봇·분석 API, 이미지·영상 생성 AI, 웹·앱 풀스택, 사진 분석·OCR, XR(Unity) |
-| **어디까지 해 봤나?** | 기획 → 개발 → 테스트 → 배포·납품까지 혼자 완주. 회사 업무 5건 + 개인 프로젝트 6건 (2026.10 ~) |
-| **어떤 능력이 있나?** | 측정해서 고치는 능력 (정확도 80→100%, 비용 1/20), 새 기술을 바로 실무에 적용하는 능력 |
+연락처 naluteo89@gmail.com
+포트폴리오 [Notion](https://kimdaun98y.notion.site/3cd651db82fb801392cff0e96b79994c) · [한 장 요약 PDF](./김다운_AI서비스개발자_요약.pdf) · [하우머치 데모](https://youhowmuch.beefalo-tiaki.ts.net/)
 
 ---
 
-## 🧰 할 줄 아는 것
+## 할 수 있는 일
 
-| 분야 | 이런 걸 만들 수 있음 | 근거 (실제 결과) |
-|---|---|---|
-| 🤖 **AI 서비스 개발** | 근거를 보여 주는 챗봇, 사진 분석 API, 뉴스 분석 서비스 | 챗봇 정확도 **80% → 100%**, 분석 비용 **1/20** |
-| 🎬 **이미지·영상 생성 AI** | 360° VR 이미지, 4K 영상 편집, 1분 시네마틱, 박물관 컷신 | 전시·영상·박물관 **회사 업무 4건** |
-| 🛒 **웹·앱 풀스택** | 회원가입·결제가 되는 쇼핑몰 웹 + 안드로이드 앱 | 상품 **13,709개**, 데모 사이트 운영 중 |
-| 🔍 **사진 분석·OCR** | 얼굴 피부 상태 점수화, 화장품 라벨 글자 인식 | 전문가 판정 일치도 **0.55 → 0.78** |
-| 🥽 **XR·Unity** | VR 헤드셋(Quest 3) 뷰어, 태블릿 체험 앱 | 전시용 뷰어, 태블릿 앱 2종 |
-| ✅ **테스트·품질** | 고쳐도 기존 기능이 깨지지 않게 하는 자동 테스트 | 자동 테스트 **191개** 통과 |
+- Python으로 AI 분석 서버(API)를 만들고, 동시 요청과 오류 처리까지 갖춘 상태로 다듬는 일
+- Unity로 태블릿·VR 헤드셋 앱을 만들어 APK로 배포하는 일
+- Next.js, Spring Boot, Kotlin으로 웹 서비스와 안드로이드 앱을 만드는 일
+- ComfyUI로 이미지·영상을 만들어 검토 승인을 받고 납품하는 일
 
----
+## 이렇게 일했습니다
 
-## 📐 어디까지 구현해 봤나
+### 1. 공공데이터로 직접 재 봤습니다
 
-### 회사 업무 (5건)
+피부 분석 API는 "무엇을 몇 점으로 볼지" 기준이 없는 상태에서 시작했습니다. 그래서 AI Hub에 공개된 피부 사진과 전문가 판정 등급을 정답으로 삼아 비교 기준부터 세웠습니다. 지시문이나 점수 규칙을 고칠 때마다 같은 데이터(107명)로 다시 재서, 잡티 판정이 전문가와 맞는 정도를 0.55에서 0.78까지 올렸습니다. 모델을 바꿀 때도 같은 데이터로 비교해, 결과가 유지되는 모델 중 가장 저렴한 것을 골라 비용을 1/20로 줄였습니다.
 
-| 프로젝트 | 직접 구현한 범위 | 결과 |
-|---|---|---|
-| 🧴 **뷰티 AI 플랫폼** `10.28 ~ 진행 중` | 판정 기준 설계 → 분석 API 2종 → 정확도 검증 → 성능 개선 → 태블릿 앱 | 일치도 0.55 → 0.78, 비용 1/20, 응답 29.6초 → 14.2초 |
-| 🥽 **CO-SHOW 2026 360° VR** `10.19 ~ 11.10` | 웹 제작 도구 → AI 생성 흐름 → Quest 3 뷰어 → 전시 사용 | 8K(8192×4096) 360° 이미지 |
-| 🎬 **5·18 인서트컷** `10.29 ~ 종료` | 4K 영상 합성 → 카메라 움직임 추적 → 품질 수치 측정 | 8,362프레임 원본과 일치 |
-| 🎞️ **세상을 그리는 소년** `12.01 ~ · 업무지원` | 13컷 구성 → 영상 생성 → 화풍 통일 → 일괄 생성 스크립트 | 58.9초 오프닝 시안(v18) |
-| 🏺 **고흥 분청** `업무지원` | 박물관 컷신 제작 → 고해상도 변환 → 반복 재생 처리 | 1920×2400 출력, 최종안 채택 |
+사내 GPU 서버의 로컬 LLM으로 바꿀 수 있는지 검토할 때도 같은 방식을 썼습니다. 얼굴·라벨 사진 각 100장을 기존 모델과 함께 돌려 공공데이터 정답과 비교했고, 정확도는 비슷하지만 속도가 느리다는 결과를 근거로 점수 기준표를 보정한 뒤 교체하자고 정리했습니다.
 
-> 발주처·원본 자료는 비공개. 업무별 상세: [work-notes](./work-notes/)
+개인 프로젝트 BuBot에서는 공공 아파트 매매가 통계(전국 245개 지역, 176개월)를 원본 그대로 두고, 계산은 코드가 하게 했습니다. 답변마다 원본 파일의 행 번호를 출처로 붙여 사용자가 직접 확인할 수 있게 했습니다.
 
-### 개인 프로젝트 (6건, 코드 전부 공개)
+### 2. Unity 앱으로 배포까지 했습니다
 
-| 프로젝트 | 직접 구현한 범위 | 결과 |
-|---|---|---|
-| 🛍️ [**you_HOWMUCH**](https://github.com/naluteo89-sketch/I_sell_a_store_demo) `진행 중` | 데이터 자동 수집 → 서버 → 웹 → 안드로이드 앱 → 결제 테스트 → 배포 | 상품 13,709개, 목록 10.7MB → 116KB |
-| 🏠 [**BuBot**](https://github.com/naluteo89-sketch/BuBot) ⭐ | 검색 기반 AI 설계 → 서버 → 정확도 평가 → 자동 테스트 | 정확도 80% → 100%, 테스트 191개 |
-| 📰 [**news_Moa**](https://github.com/naluteo89-sketch/news_Moa) | 웹 서비스 → AI 분석 → 보안 처리 | 페이지당 AI 호출 1회 |
-| 📸 [**ImgPls**](https://github.com/naluteo89-sketch/ImgPls) | 웹 서버 → 클라우드 전환 → API 테스트 | 현장 장비 없이 동작, 테스트 10종 |
-| 🕷️ [**스마트 크롤러**](https://github.com/naluteo89-sketch/smart-crawler-extension) | Chrome 확장 → 수집 규칙 자동 탐지 → AI 정리 | 수천 건도 AI 호출 1~2회 |
-| 🐫 [**Silkroad**](https://github.com/naluteo89-sketch/Silkroad) | Unity 태블릿 앱 → AI 그림 변환 → QR 공유 | 6단계 체험 흐름 완성 |
+피부 분석 API를 실제 사용자가 쓰도록 Unity 태블릿 앱 SKIN LENS(임시 이름)를 만들었습니다. 사진 상태에 따라 점수가 크게 흔들려서, 찍기 전에는 얼굴 가이드와 자동 촬영으로 안내하고 찍은 뒤에는 흐리거나 먼 사진을 다시 찍을지 사용자가 고르게 했습니다. 결과 화면에는 점수와 함께 점수를 깎은 이유를 표시했고, 갤러리 저장과 QR로 휴대폰에 받기, 서버 주소 설정, 상황별 오류 안내를 넣었습니다.
+
+태블릿용 APK로 빌드해 시험판(v26)을 배포했고, 시연 영상과 3쪽짜리 사용 안내서를 함께 만들었습니다. 이후 휴대폰에서 화면이 겹치는 문제는 화면 비율로 배치를 자동으로 바꾸도록 고쳐 v27로 올렸습니다.
+
+이 밖에 CO-SHOW 2026 전시용 360° 이미지를 Meta Quest 3에서 보는 Unity 뷰어와, 태블릿에 그린 그림을 AI가 회화풍으로 바꾸고 QR로 공유하는 체험 앱(Silkroad)을 만들었습니다.
+
+### 3. 쓰면서 고쳐 성능을 올렸습니다
+
+피부 분석 API는 프로젝트가 끝난 뒤에도 유지보수를 맡아 고도화했습니다.
+
+- 요청이 몰리면 줄을 서서 기다리던 구조를 동시 처리로 바꾸고, 처리 상한을 넘으면 바로 재시도를 안내하게 했습니다. 동시 40건 기준 응답 시간이 약 30초에서 14초로 줄었습니다.
+- 라벨 글자 인식 엔진을 PaddleOCR로 교체해 장당 처리 시간을 17초에서 4초 안쪽으로 줄이고, 성분 사전과 맞는 성분 수를 크게 늘렸습니다.
+- 모델마다 답 형식이 달라 비교가 어긋나던 문제는 모든 답을 같은 형식으로 맞추는 검사 단계를 넣어 해결했습니다.
+
+개인 프로젝트에서도 같은 일을 했습니다. 쇼핑몰(you_HOWMUCH)은 상품 전체를 한 번에 내려받던 목록을 나눠 보내도록 바꿔 페이지 크기를 10.7MB에서 116KB로 줄였고, 사진 합성 키오스크(ImgPls)는 현장 GPU 서버가 꺼지면 모두 실패하던 구조를 클라우드로 옮겨 장비 상태와 관계없이 동작하게 했습니다.
 
 ---
 
-## 💡 그래서 이런 능력이 있음
+## 프로젝트
 
-- **측정해서 고치는 능력** — 감으로 정하지 않고 정답 데이터·평가 문항을 먼저 만든 뒤 개선
-- **혼자 끝까지 완성하는 능력** — 기획부터 서버·화면·앱·테스트·배포까지 한 사람이 완주
-- **새 기술을 바로 쓰는 능력** — 처음 쓰는 AI 모델·클라우드도 비교·측정해 실무 결과물로 연결
-- **기록하는 습관** — 문제·원인·조치를 표로 남기고, 학습 일지(TIL) 42개 작성
+| 구분 | 프로젝트 | 내용 | 결과 | 기간 |
+|---|---|---|---|---|
+| 회사 | CO-SHOW 2026 | 사진 한 장으로 만드는 360° 이미지 도구, Quest 3 뷰어 | 전시용 8K 이미지 납품 | 2026.10 ~ 11 |
+| 회사 | 5·18 인서트컷 | 4K 영상에서 학생만 지운 빈 교실 영상 | 4K 영상 납품 | 2026.10 ~ 종료 |
+| 회사 | 고흥 분청 | 박물관 대기 화면용 컷신 (업무지원) | 최종안 승인 | |
+| 회사 | 뷰티 AI 플랫폼 | 피부·화장품 라벨 분석 API, Unity 태블릿 앱 | 중간 보고 완료, 앱 시험판 배포 | 2026.10 ~ 진행 중 |
+| 회사 | 세상을 그리는 소년 | 원화 12장으로 만든 XR 오프닝 영상 (업무지원) | 검토 의견 반영 시안 제출 | 2026.12 ~ |
+| 개인 | [you_HOWMUCH](https://github.com/naluteo89-sketch/I_sell_a_store_demo) | 유튜브 리뷰 영상 속 상품을 모은 쇼핑몰, 웹과 안드로이드 앱 | 데모 사이트 운영 | 2026.11 ~ 진행 중 |
+| 개인 | [BuBot](https://github.com/naluteo89-sketch/BuBot) | 공공 매매가 통계로 답하는 아파트 시세 챗봇 | 코드 공개 | 2026.10 |
+| 개인 | [news_Moa](https://github.com/naluteo89-sketch/news_Moa) | 네이버 뉴스 기사별 논조·키워드 분석 | 코드 공개 | 2026.10 |
+| 개인 | [ImgPls](https://github.com/naluteo89-sketch/ImgPls) | 행사장용 사진 합성 키오스크 | 코드 공개 | 2026.10 |
+| 개인 | [Silkroad](https://github.com/naluteo89-sketch/Silkroad) | 그린 그림을 회화풍으로 바꾸는 Unity 태블릿 체험 | 코드 공개 | 2026.10 |
+| 개인 | [스마트 크롤러](https://github.com/naluteo89-sketch/smart-crawler-extension) | 클릭 한 번으로 목록 데이터를 모으는 Chrome 확장 | 코드 공개 | 2026.11 |
 
----
+회사 업무는 발주처와 원본 자료를 공개하지 않습니다. 업무별 정리는 [work-notes](./work-notes/)에 있습니다.
 
-## 🛠 기술 스택
+## 기술
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Java](https://img.shields.io/badge/Java-007396?style=flat-square&logo=openjdk&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
-![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=dotnet&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white)
-![ComfyUI](https://img.shields.io/badge/ComfyUI-222222?style=flat-square)
-![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
-![Unity](https://img.shields.io/badge/Unity-000000?style=flat-square&logo=unity&logoColor=white)
-![FFmpeg](https://img.shields.io/badge/FFmpeg-007808?style=flat-square&logo=ffmpeg&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
+- 언어: Python, Java, JavaScript, Kotlin, C#
+- 서버: Flask, FastAPI, Spring Boot, MySQL, SQLite, Docker
+- 화면·앱: Next.js, Android(Jetpack Compose), Unity, Meta Quest 3
+- AI·영상: OpenAI API, RAG, ComfyUI, OpenCV, PaddleOCR, FFmpeg
 
-## 🎓 학력 · 교육
+## 학력·교육
 
-- **광주대학교 융합소프트웨어학과 졸업** (4년제 학사)
-- AI·Python·머신러닝·바이브 코딩 교육 과정 수료 (2026.08 ~ 09)
+- 광주대학교 융합소프트웨어학과 졸업 (4년제 학사)
+- AI·Python·머신러닝 교육 과정 수료 (2026.08 ~ 09)

@@ -4,179 +4,117 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>김다운 인재 프로필</title>
-<meta name="claude:search" content="채용 담당자가 1분 안에 판단하도록 정리한 AI 서비스 개발자 요약 페이지. 30초 요약, 할 줄 아는 것 6가지, 회사 업무 5건과 개인 프로젝트 6건의 구현 범위, 능력 요약, 기술과 학력을 담음. 하늘색 상단 띠와 인사기록카드 일러스트가 있는 이력서 한 장 요약, A4 PDF로도 인쇄되는 형식.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
+<meta name="claude:search" content="AI 서비스 개발자 한 사람의 경력 요약 문서. 할 수 있는 일, 공공데이터 실측과 Unity 앱 배포와 성능 고도화 경험, 프로젝트 목록, 기술과 학력을 문장 위주로 정리함. 흰 바탕에 검은 글씨와 파란 제목선만 쓴 단정한 이력서 형식이며 A4 두 쪽 PDF로 인쇄됨.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
-/* VOICE work: 인사 담당자용 이력서 한 장 요약, 가볍고 단정하게
-   IDEA 인사기록카드: 할 줄 아는 것 → 어디까지 해 봤나 → 어떤 능력
-   PICTURE 상단 인사기록카드 일러스트 + 구현 단계 칩(→)으로 범위를 그림처럼
-   COLOUR 하늘 #4fb3e8 띠, 흰 바탕, 잉크 #10223a, 주황은 결과 숫자에만
-   TYPE Outfit(숫자) + IBM Plex Sans KR
-   LAYOUT 화면: 띠(소개+카드) → 3문 3답 → 역량 3열 → 표 2개 → 능력·기술. A4 2쪽 인쇄 */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f0f8);--sub:light-dark(#4a5b70,#a9b8c9);--sky:light-dark(#4fb3e8,#123a57);--skyink:light-dark(#0b2236,#eaf5fc);--or:light-dark(#d85a06,#ff9a4d);--line:light-dark(#d8e2ec,#24364a);--panel:light-dark(#f2f8fc,#102236);--chip:light-dark(#e3f2fb,#17324a)}
+/* VOICE 사람이 직접 쓴 이력서, 담백하게
+   IDEA 잘 짜인 경력기술서 한 부
+   PICTURE 없음: 제목선과 표가 전부
+   COLOUR 흰 바탕, 잉크 #161a1f, 제목선 #1f4fa3
+   TYPE IBM Plex Sans KR 한 가지
+   LAYOUT 한 단 본문, 최대 760px, A4 두 쪽 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14171b);--ink:light-dark(#161a1f,#e6e9ee);--sub:light-dark(#555d68,#a3abb6);--blue:light-dark(#1f4fa3,#8fb3f0);--line:light-dark(#d9dde3,#2c3238)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
-a{color:inherit;text-underline-offset:3px}
-.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
-.in{max-width:1120px;margin:0 auto}
-.num{font-family:Outfit,"IBM Plex Sans KR",sans-serif}
-h1{font-size:clamp(34px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
-h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;letter-spacing:-.02em;margin:0 0 14px}
-h3{font-size:17px;line-height:1.3;margin:0 0 4px}
-p{margin:0 0 8px}
-.top{background:var(--sky);color:var(--skyink)}
-.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
-.role{font-weight:600;font-size:17px;margin-bottom:10px}
-.say{font-size:18px;margin-bottom:14px}
-.contact{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
-.contact a{font-weight:600}
-.card svg{width:100%;max-width:400px;height:auto;display:block;margin-left:auto}
-.qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.qa div{border-top:3px solid var(--ink);padding-top:10px}
-.qa b{display:block;font-size:15px;color:var(--sub);font-weight:600;margin-bottom:4px}
-.qa p{font-size:16px;margin:0}
-.qa em{font-style:normal;font-weight:700;color:var(--or);white-space:nowrap}
-.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.sk div{background:var(--panel);border-radius:10px;padding:14px 16px}
-.sk p{font-size:15px;color:var(--sub);margin:0 0 8px}
-.sk .ev{font-size:14.5px;font-weight:600;color:var(--ink);margin:0}
-.sk .ev b{color:var(--or)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 56px}
+a{color:var(--blue);text-underline-offset:3px}
+h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:0 0 4px}
+h1 span{font-weight:500;color:var(--sub);font-size:22px}
+.contact{color:var(--sub);font-size:15px;margin:0 0 22px}
+h2{font-size:19px;line-height:1.3;margin:34px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--blue)}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-left:1.2em}
+li{margin-bottom:4px}
+.intro{font-size:17px}
+.scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
-th{font-size:13.5px;color:var(--sub);font-weight:500}
-td:first-child{font-weight:600;width:24%}
-td:last-child{width:28%}
-td:last-child b{color:var(--or)}
-td small{display:block;font-weight:400;color:var(--sub);font-size:13px}
-.steps{display:flex;flex-wrap:wrap;gap:4px 2px;align-items:center}
-.steps span{background:var(--chip);border-radius:6px;padding:1px 7px;font-size:13.5px;white-space:nowrap}
-.steps i{font-style:normal;color:var(--sub);font-size:12px;padding:0 1px}
-.sec2{margin-top:26px}
-.note{font-size:13px;color:var(--sub);margin-top:8px}
-.ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;margin:0;padding:0;list-style:none}
-.ab li{padding:10px 0;border-bottom:1px solid var(--line)}
-.ab b{display:block}
-.ab span{font-size:15px;color:var(--sub)}
-.ft{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;font-size:15px}
-.ft h3{font-size:16px}
-.foot{background:var(--sky);color:var(--skyink);font-size:14px}
-.foot .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.card{order:-1}.card svg{margin:0;max-width:340px}.qa,.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.qa,.sk,.ab,.ft{grid-template-columns:minmax(0,1fr)}
-.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;width:auto!important;padding-inline-start:5.2em}.stack td::before{content:attr(data-l);float:inline-start;width:4.8em;margin-inline-start:-5.2em;color:var(--sub);font-weight:500;font-size:13px}}
-@page{size:A4;margin:12mm 12mm}
-@media print{:root{color-scheme:light}body{font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.band{padding:7mm 9mm}.in{max-width:none}h1{font-size:26pt}h2{font-size:14.5pt;margin-bottom:7px}.say{font-size:11.5pt}.role{font-size:11pt}
-.top{border-radius:6px}.card svg{max-width:62mm}.qa p,.sk p,.ab span,table,.ft{font-size:9.6pt}.sk .ev{font-size:9.6pt}.steps span{font-size:8.6pt}th{font-size:8.6pt}td small{font-size:8.4pt}
-th,td{padding:5px 6px}.sk div{padding:8px 10px}.ab li{padding:5px 0}.sec2{margin-top:12px}
-.hero{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.card{order:0}.card svg{margin-left:auto}.qa,.sk{grid-template-columns:repeat(3,minmax(0,1fr))}.ab,.ft{grid-template-columns:repeat(2,minmax(0,1fr))}
-.pb{break-before:page}.foot{display:none}tr,.sk div,.qa div,.ab li{break-inside:avoid}.foot{border-radius:6px}}
+th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--sub);font-size:14px}
+td:first-child,td:last-child{white-space:nowrap;color:var(--sub)}
+td:nth-child(2){font-weight:600;white-space:nowrap}
+td.res{font-weight:500}
+.note{font-size:14px;color:var(--sub);margin-top:8px}
+dl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 12px;margin:0}
+dt{color:var(--sub)}
+dd{margin:0}
+@media(max-width:600px){td:nth-child(2){white-space:normal}td:last-child{white-space:normal}table{font-size:14px}}
+@page{size:A4;margin:16mm 17mm}
+@media print{:root{color-scheme:light}body{font-size:10pt;line-height:1.62}main{max-width:none;padding:0}
+h1{font-size:21pt}h1 span{font-size:13pt}.contact{font-size:9.3pt;margin-bottom:10px}.intro{font-size:10.5pt}
+h2{font-size:12.5pt;margin:16px 0 7px}h3{font-size:10.8pt;margin:11px 0 3px}p{margin-bottom:6px}
+table{font-size:9.2pt}th{font-size:8.8pt}th,td{padding:4px 6px}.note{font-size:8.8pt}
+.pb{break-before:page;margin-top:0}tr,h3{break-inside:avoid;break-after:avoid}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-
-<header class="top band"><div class="in hero">
- <div>
-  <h1>김다운</h1>
-  <p class="role">AI 서비스 개발자 · 신입 · 광주대학교 융합소프트웨어학과 졸업</p>
-  <p class="say">생성형 AI를 <b>실제로 돌아가는 서비스</b>로 만들고, 결과는 <b>숫자로 검증</b>하는 개발자.</p>
-  <div class="contact">
-   <span>naluteo89@gmail.com</span>
-   <a href="https://github.com/naluteo89-sketch">GitHub</a>
-   <a href="https://kimdaun98y.notion.site/3cd651db82fb801392cff0e96b79994c">Notion 포트폴리오</a>
-   <a href="https://youhowmuch.beefalo-tiaki.ts.net/">하우머치 데모</a>
-  </div>
- </div>
- <div class="card" aria-hidden="true">
-  <svg viewBox="0 0 440 290">
-   <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eef6fb"/></linearGradient>
-   <linearGradient id="av" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fb3e8"/><stop offset="1" stop-color="#1f7fb8"/></linearGradient>
-   <pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#10223a" opacity=".16"/></pattern></defs>
-   <rect x="34" y="24" width="392" height="256" rx="16" fill="#10223a" opacity=".9" transform="rotate(4 230 152)"/>
-   <rect x="14" y="10" width="400" height="262" rx="16" fill="url(#pg)"/>
-   <path d="M30 10h368a16 16 0 0 1 16 16v30H14V26a16 16 0 0 1 16-16z" fill="#10223a"/>
-   <text x="34" y="40" fill="#fff" font-family="IBM Plex Sans KR,sans-serif" font-size="16" font-weight="600">인사기록카드</text>
-   <text x="394" y="40" fill="#4fb3e8" font-family="Outfit,sans-serif" font-size="14" font-weight="600" text-anchor="end">2026.12</text>
-   <rect x="34" y="74" width="104" height="128" rx="10" fill="url(#av)"/><rect x="34" y="74" width="104" height="128" rx="10" fill="url(#ht)"/>
-   <text x="86" y="152" fill="#fff" font-family="Outfit,sans-serif" font-size="44" font-weight="700" text-anchor="middle">DW</text>
-   <g font-family="IBM Plex Sans KR,sans-serif" font-size="13" fill="#4a5b70"><text x="160" y="92">직무</text><text x="160" y="124">구현</text><text x="160" y="156">검증</text><text x="160" y="188">기록</text></g>
-   <g font-family="IBM Plex Sans KR,sans-serif" font-size="14" font-weight="600" fill="#10223a"><text x="204" y="92">AI 서비스 개발</text><text x="204" y="124">기획 → 배포</text><text x="204" y="156">테스트 191개</text><text x="204" y="188">TIL 42개</text></g>
-   <g stroke="#d8e2ec"><line x1="160" y1="102" x2="394" y2="102"/><line x1="160" y1="134" x2="394" y2="134"/><line x1="160" y1="166" x2="394" y2="166"/><line x1="160" y1="198" x2="394" y2="198"/></g>
-   <g transform="translate(34 222)" fill="#10223a"><rect width="70" height="12" rx="3"/><rect x="76" width="44" height="12" rx="3"/><rect x="126" width="62" height="12" rx="3"/><rect x="194" width="54" height="12" rx="3" fill="#ff7a1a"/></g>
-   <g transform="translate(366 214) rotate(-14)"><circle r="34" fill="none" stroke="#ff7a1a" stroke-width="3"/><circle r="27" fill="none" stroke="#ff7a1a" stroke-width="1.5"/><text y="5" text-anchor="middle" font-family="IBM Plex Sans KR,sans-serif" font-size="14" font-weight="700" fill="#ff7a1a">검증완료</text></g>
-  </svg>
- </div>
-</div></header>
-
 <main>
-<section class="band"><div class="in">
- <h2>30초 요약</h2>
- <div class="qa">
-  <div><b>무엇을 할 줄 아나</b><p>AI 챗봇·분석 API, 이미지·영상 생성 AI, 웹·앱 풀스택, 사진 분석·OCR, XR(Unity)</p></div>
-  <div><b>어디까지 해 봤나</b><p>기획부터 개발·테스트·배포·납품까지 혼자 완주. 회사 업무 <em>5건</em> + 개인 프로젝트 <em>6건</em></p></div>
-  <div><b>어떤 능력이 있나</b><p>측정해서 고치는 능력. 챗봇 정확도 <em>80→100%</em>, 분석 비용 <em>1/20</em></p></div>
- </div>
+<h1>김다운 <span>AI 서비스 개발자</span></h1>
+<p class="contact">naluteo89@gmail.com · <a href="https://github.com/naluteo89-sketch">github.com/naluteo89-sketch</a> · <a href="https://kimdaun98y.notion.site/3cd651db82fb801392cff0e96b79994c">Notion 포트폴리오</a> · <a href="https://youhowmuch.beefalo-tiaki.ts.net/">하우머치 데모</a></p>
 
- <h2 class="sec2">할 줄 아는 것</h2>
- <div class="sk">
-  <div><h3>AI 서비스 개발</h3><p>근거를 보여 주는 챗봇, 사진 분석 API, 뉴스 분석 서비스</p><p class="ev">챗봇 정확도 <b>80% → 100%</b></p></div>
-  <div><h3>이미지·영상 생성 AI</h3><p>360° VR 이미지, 4K 영상 편집, 1분 시네마틱, 박물관 컷신</p><p class="ev">전시·영상·박물관 <b>회사 업무 4건</b></p></div>
-  <div><h3>웹·앱 풀스택</h3><p>회원가입·결제가 되는 쇼핑몰 웹 + 안드로이드 앱</p><p class="ev">상품 <b>13,709개</b>, 데모 운영 중</p></div>
-  <div><h3>사진 분석·OCR</h3><p>얼굴 피부 상태 점수화, 화장품 라벨 글자 인식</p><p class="ev">전문가 판정 일치도 <b>0.55 → 0.78</b></p></div>
-  <div><h3>XR·Unity</h3><p>VR 헤드셋(Quest 3) 뷰어, 태블릿 체험 앱</p><p class="ev">전시용 뷰어, 태블릿 앱 <b>2종</b></p></div>
-  <div><h3>테스트·품질</h3><p>고쳐도 기존 기능이 깨지지 않게 하는 자동 테스트</p><p class="ev">자동 테스트 <b>191개</b> 통과</p></div>
- </div>
- <h2 class="sec2">그래서 이런 능력이 있음</h2>
- <ul class="ab">
-  <li><b>측정해서 고치는 능력</b><span>감으로 정하지 않고 정답 데이터·평가 문항을 먼저 만든 뒤 개선</span></li>
-  <li><b>혼자 끝까지 완성하는 능력</b><span>기획, 서버, 화면, 앱, 테스트, 배포까지 한 사람이 완주</span></li>
-  <li><b>새 기술을 바로 쓰는 능력</b><span>처음 쓰는 AI 모델·클라우드도 비교·측정해 실무 결과물로 연결</span></li>
-  <li><b>기록하는 습관</b><span>문제·원인·조치를 표로 남기고, 학습 일지(TIL) 42개 작성</span></li>
- </ul>
-</div></section>
+<p class="intro">회사에서는 AI 분석 API와 생성형 영상 작업을, 개인적으로는 웹·앱 서비스를 만들어 왔습니다. 만든 기능은 공공데이터 정답과 맞춰 보며 직접 재 보고, 사용자가 쓰는 Unity 앱으로 배포한 뒤, 쓰면서 드러난 문제를 고쳐 속도와 품질을 끌어올리는 데까지 맡았습니다. 회사 업무 5건 중 3건은 승인과 납품까지 마쳤습니다.</p>
 
-<section class="band pb" style="background:var(--panel)"><div class="in">
- <h2>어디까지 구현해 봤나: 회사 업무 5건</h2>
- <div class="scroll"><table class="stack"><thead><tr><th>프로젝트</th><th>직접 구현한 범위</th><th>결과</th></tr></thead><tbody id="co"></tbody></table></div>
- <p class="note">발주처·원본 자료는 비공개.</p>
- <h2 class="sec2">개인 프로젝트 6건 (코드 전부 공개)</h2>
- <div class="scroll"><table class="stack"><thead><tr><th>프로젝트</th><th>직접 구현한 범위</th><th>결과</th></tr></thead><tbody id="pe"></tbody></table></div>
-</div></section>
+<h2>할 수 있는 일</h2>
+<ul>
+ <li>Python으로 AI 분석 서버(API)를 만들고, 동시 요청과 오류 처리까지 갖춘 상태로 다듬는 일</li>
+ <li>Unity로 태블릿·VR 헤드셋 앱을 만들어 APK로 배포하는 일</li>
+ <li>Next.js, Spring Boot, Kotlin으로 웹 서비스와 안드로이드 앱을 만드는 일</li>
+ <li>ComfyUI로 이미지·영상을 만들어 검토 승인을 받고 납품하는 일</li>
+</ul>
 
-<section class="band"><div class="in">
- <div class="ft">
-  <div><h3>기술</h3>Python · Java · JavaScript · Kotlin · C# / FastAPI · Flask · Spring Boot · Next.js / MySQL · SQLite / OpenAI · RAG · ComfyUI · OpenCV / Unity · FFmpeg · Docker · Linux</div>
-  <div><h3>학력 · 교육</h3>광주대학교 융합소프트웨어학과 졸업(4년제 학사)<br>AI·Python·머신러닝·바이브 코딩 교육 과정 수료(2026.08~09)</div>
- </div>
-</div></section>
+<h2>이렇게 일했습니다</h2>
+<h3>1. 공공데이터로 직접 재 봤습니다</h3>
+<p>피부 분석 API는 "무엇을 몇 점으로 볼지" 기준이 없는 상태에서 시작했습니다. 그래서 AI Hub에 공개된 피부 사진과 전문가 판정 등급을 정답으로 삼아 비교 기준부터 세웠습니다. 지시문이나 점수 규칙을 고칠 때마다 같은 데이터(107명)로 다시 재서, 잡티 판정이 전문가와 맞는 정도를 0.55에서 0.78까지 올렸습니다. 모델을 바꿀 때도 같은 데이터로 비교해, 결과가 유지되는 모델 중 가장 저렴한 것을 골라 비용을 1/20로 줄였습니다.</p>
+<p>사내 GPU 서버의 로컬 LLM으로 바꿀 수 있는지 검토할 때도 같은 방식을 썼습니다. 얼굴·라벨 사진 각 100장을 기존 모델과 함께 돌려 공공데이터 정답과 비교했고, 정확도는 비슷하지만 속도가 느리다는 결과를 근거로 점수 기준표를 보정한 뒤 교체하자고 정리했습니다.</p>
+<p>개인 프로젝트 BuBot에서는 공공 아파트 매매가 통계(전국 245개 지역, 176개월)를 원본 그대로 두고, 계산은 코드가 하게 했습니다. 답변마다 원본 파일의 행 번호를 출처로 붙여 사용자가 직접 확인할 수 있게 했습니다.</p>
+
+<h3>2. Unity 앱으로 배포까지 했습니다</h3>
+<p>피부 분석 API를 실제 사용자가 쓰도록 Unity 태블릿 앱 SKIN LENS(임시 이름)를 만들었습니다. 사진 상태에 따라 점수가 크게 흔들려서, 찍기 전에는 얼굴 가이드와 자동 촬영으로 안내하고 찍은 뒤에는 흐리거나 먼 사진을 다시 찍을지 사용자가 고르게 했습니다. 결과 화면에는 점수와 함께 점수를 깎은 이유를 표시했고, 갤러리 저장과 QR로 휴대폰에 받기, 서버 주소 설정, 상황별 오류 안내를 넣었습니다.</p>
+<p>태블릿용 APK로 빌드해 시험판(v26)을 배포했고, 시연 영상과 3쪽짜리 사용 안내서를 함께 만들었습니다. 이후 휴대폰에서 화면이 겹치는 문제는 화면 비율로 배치를 자동으로 바꾸도록 고쳐 v27로 올렸습니다.</p>
+<p>이 밖에 CO-SHOW 2026 전시용 360° 이미지를 Meta Quest 3에서 보는 Unity 뷰어와, 태블릿에 그린 그림을 AI가 회화풍으로 바꾸고 QR로 공유하는 체험 앱(Silkroad)을 만들었습니다.</p>
+
+<h3>3. 쓰면서 고쳐 성능을 올렸습니다</h3>
+<p>피부 분석 API는 프로젝트가 끝난 뒤에도 유지보수를 맡아 고도화했습니다.</p>
+<ul>
+ <li>요청이 몰리면 줄을 서서 기다리던 구조를 동시 처리로 바꾸고, 처리 상한을 넘으면 바로 재시도를 안내하게 했습니다. 동시 40건 기준 응답 시간이 약 30초에서 14초로 줄었습니다.</li>
+ <li>라벨 글자 인식 엔진을 PaddleOCR로 교체해 장당 처리 시간을 17초에서 4초 안쪽으로 줄이고, 성분 사전과 맞는 성분 수를 크게 늘렸습니다.</li>
+ <li>모델마다 답 형식이 달라 비교가 어긋나던 문제는 모든 답을 같은 형식으로 맞추는 검사 단계를 넣어 해결했습니다.</li>
+</ul>
+<p>개인 프로젝트에서도 같은 일을 했습니다. 쇼핑몰(you_HOWMUCH)은 상품 전체를 한 번에 내려받던 목록을 나눠 보내도록 바꿔 페이지 크기를 10.7MB에서 116KB로 줄였고, 사진 합성 키오스크(ImgPls)는 현장 GPU 서버가 꺼지면 모두 실패하던 구조를 클라우드로 옮겨 장비 상태와 관계없이 동작하게 했습니다.</p>
+
+<h2>프로젝트</h2>
+<div class="scroll"><table>
+ <thead><tr><th>구분</th><th>프로젝트</th><th>내용</th><th>결과</th><th>기간</th></tr></thead>
+ <tbody>
+  <tr><td>회사</td><td>CO-SHOW 2026</td><td>사진 한 장으로 만드는 360° 이미지 도구, Quest 3 뷰어</td><td class="res">전시용 8K 이미지 납품</td><td>2026.10 ~ 11</td></tr>
+  <tr><td>회사</td><td>5·18 인서트컷</td><td>4K 영상에서 학생만 지운 빈 교실 영상</td><td class="res">4K 영상 납품</td><td>2026.10 ~ 종료</td></tr>
+  <tr><td>회사</td><td>고흥 분청</td><td>박물관 대기 화면용 컷신 (업무지원)</td><td class="res">최종안 승인</td><td></td></tr>
+  <tr><td>회사</td><td>뷰티 AI 플랫폼</td><td>피부·화장품 라벨 분석 API, Unity 태블릿 앱</td><td class="res">중간 보고 완료, 앱 시험판 배포</td><td>2026.10 ~ 진행 중</td></tr>
+  <tr><td>회사</td><td>세상을 그리는 소년</td><td>원화 12장으로 만든 XR 오프닝 영상 (업무지원)</td><td class="res">검토 의견 반영 시안 제출</td><td>2026.12 ~</td></tr>
+  <tr><td>개인</td><td><a href="https://github.com/naluteo89-sketch/I_sell_a_store_demo">you_HOWMUCH</a></td><td>유튜브 리뷰 영상 속 상품을 모은 쇼핑몰, 웹과 안드로이드 앱</td><td class="res">데모 사이트 운영</td><td>2026.11 ~ 진행 중</td></tr>
+  <tr><td>개인</td><td><a href="https://github.com/naluteo89-sketch/BuBot">BuBot</a></td><td>공공 매매가 통계로 답하는 아파트 시세 챗봇</td><td class="res">코드 공개</td><td>2026.10</td></tr>
+  <tr><td>개인</td><td><a href="https://github.com/naluteo89-sketch/news_Moa">news_Moa</a></td><td>네이버 뉴스 기사별 논조·키워드 분석</td><td class="res">코드 공개</td><td>2026.10</td></tr>
+  <tr><td>개인</td><td><a href="https://github.com/naluteo89-sketch/ImgPls">ImgPls</a></td><td>행사장용 사진 합성 키오스크</td><td class="res">코드 공개</td><td>2026.10</td></tr>
+  <tr><td>개인</td><td><a href="https://github.com/naluteo89-sketch/Silkroad">Silkroad</a></td><td>그린 그림을 회화풍으로 바꾸는 Unity 태블릿 체험</td><td class="res">코드 공개</td><td>2026.10</td></tr>
+  <tr><td>개인</td><td><a href="https://github.com/naluteo89-sketch/smart-crawler-extension">스마트 크롤러</a></td><td>클릭 한 번으로 목록 데이터를 모으는 Chrome 확장</td><td class="res">코드 공개</td><td>2026.11</td></tr>
+ </tbody>
+</table></div>
+<p class="note">회사 업무는 발주처와 원본 자료를 공개하지 않습니다.</p>
+
+<h2>기술</h2>
+<dl>
+ <dt>언어</dt><dd>Python, Java, JavaScript, Kotlin, C#</dd>
+ <dt>서버</dt><dd>Flask, FastAPI, Spring Boot, MySQL, SQLite, Docker</dd>
+ <dt>화면·앱</dt><dd>Next.js, Android(Jetpack Compose), Unity, Meta Quest 3</dd>
+ <dt>AI·영상</dt><dd>OpenAI API, RAG, ComfyUI, OpenCV, PaddleOCR, FFmpeg</dd>
+</dl>
+
+<h2>학력·교육</h2>
+<ul>
+ <li>광주대학교 융합소프트웨어학과 졸업 (4년제 학사)</li>
+ <li>AI·Python·머신러닝 교육 과정 수료 (2026.08 ~ 09)</li>
+</ul>
 </main>
-
-<footer class="foot band"><div class="in">
- <span>김다운 · naluteo89@gmail.com</span>
- <span>GitHub github.com/naluteo89-sketch · 2026.12 기준</span>
-</div></footer>
-
-<script>
-{
-const row=r=>`<tr><td>${r[0]}<small>${r[1]}</small></td><td><div class="steps">${r[2].map(s=>`<span>${s}</span>`).join('<i>→</i>')}</div></td><td>${r[3]}</td></tr>`;
-const co=[
- ['뷰티 AI 플랫폼','10.28 ~ 진행 중',['판정 기준 설계','분석 API 2종','정확도 검증','성능 개선','태블릿 앱'],'일치도 <b>0.55 → 0.78</b>, 비용 <b>1/20</b>'],
- ['CO-SHOW 2026 360° VR','10.19 ~ 11.10',['웹 제작 도구','AI 생성 흐름','Quest 3 뷰어','전시 사용'],'<b>8K</b>(8192×4096) 360° 이미지'],
- ['5·18 인서트컷','10.29 ~ 종료',['4K 영상 합성','카메라 추적','품질 수치 측정'],'<b>8,362프레임</b> 원본과 일치'],
- ['세상을 그리는 소년','12.01 ~ · 업무지원',['13컷 구성','영상 생성','화풍 통일','일괄 생성 스크립트'],'<b>58.9초</b> 오프닝 시안(v18)'],
- ['고흥 분청','업무지원',['박물관 컷신','고해상도 변환','반복 재생 처리'],'1920×2400, <b>최종안 채택</b>']];
-const pe=[
- ['you_HOWMUCH','쇼핑몰 웹 + 앱 · 진행 중',['데이터 수집','서버','웹','안드로이드 앱','결제 테스트','배포'],'상품 <b>13,709개</b>, 목록 10.7MB → <b>116KB</b>'],
- ['BuBot','부동산 시세 챗봇 · 대표',['검색 기반 AI 설계','서버','정확도 평가','자동 테스트'],'정확도 <b>80% → 100%</b>, 테스트 191개'],
- ['news_Moa','뉴스 분석 서비스',['웹 서비스','AI 분석','보안 처리'],'페이지당 AI 호출 <b>1회</b>'],
- ['ImgPls','사진 합성 키오스크',['웹 서버','클라우드 전환','API 테스트'],'현장 장비 없이 동작, 테스트 <b>10종</b>'],
- ['스마트 크롤러','Chrome 확장',['확장 프로그램','수집 규칙 자동 탐지','AI 정리'],'수천 건도 AI 호출 <b>1~2회</b>'],
- ['Silkroad','XR 그림 체험',['Unity 태블릿 앱','AI 그림 변환','QR 공유'],'<b>6단계</b> 체험 흐름 완성']];
-document.getElementById('co').innerHTML=co.map(row).join('');
-document.getElementById('pe').innerHTML=pe.map(row).join('');
-}
-</script>
 </body>
 </html>
