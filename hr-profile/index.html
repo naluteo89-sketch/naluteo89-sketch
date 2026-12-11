@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>김다운 인재 프로필</title>
+<meta name="claude:search" content="AI 서비스 개발자 한 사람의 경력 요약. 앞쪽에 할 수 있는 일 여섯 가지와 기술·학력을, 뒤쪽 부록에 항목별 근거(공공데이터 검증, Unity 앱 배포, 납품 후 유지보수, 납품 결과)를 정리함. 흰 바탕에 검은 글씨와 파란 제목선만 쓴 이력서 형식이며 A4 PDF로 인쇄됨.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE 사람이 직접 쓴 이력서, 담백하게
+   IDEA 잘 짜인 경력기술서 한 부
+   PICTURE 없음: 제목선과 표가 전부
+   COLOUR 흰 바탕, 잉크 #161a1f, 제목선 #1f4fa3
+   TYPE IBM Plex Sans KR 한 가지
+   LAYOUT 한 단 본문, 최대 760px, 1쪽 할 수 있는 일 + 부록 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14171b);--ink:light-dark(#161a1f,#e6e9ee);--sub:light-dark(#555d68,#a3abb6);--blue:light-dark(#1f4fa3,#8fb3f0);--line:light-dark(#d9dde3,#2c3238)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 56px}
+a{color:var(--blue);text-underline-offset:3px}
+h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:0 0 4px}
+h1 span{font-weight:500;color:var(--sub);font-size:22px}
+.contact{color:var(--sub);font-size:15px;margin:0 0 22px}
+h2{font-size:19px;line-height:1.3;margin:34px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--blue)}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-left:1.2em}
+li{margin-bottom:4px}
+.intro{font-size:17px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--sub);font-size:14px}
+td:last-child{white-space:nowrap}
+.can{list-style:none;padding:0;margin:0;counter-reset:c}
+.can li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line);counter-increment:c}
+.can li::before{content:counter(c);grid-row:span 2;font-weight:700;color:var(--blue)}
+.can b{grid-column:2}
+.can span{grid-column:2;color:var(--sub);font-size:15px}
+.can a{grid-column:3;grid-row:1/span 2;align-self:center;font-size:14px;white-space:nowrap}
+h3{scroll-margin-top:16px}
+td:first-child{font-weight:600;white-space:nowrap}
+li b{margin-right:4px}
+.note{font-size:14px;color:var(--sub);margin-top:8px}
+dl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 12px;margin:0}
+dt{color:var(--sub)}
+dd{margin:0}
+@media(max-width:600px){td:last-child{white-space:normal}table{font-size:14px}}
+@page{size:A4;margin:16mm 17mm}
+@media print{:root{color-scheme:light}body{font-size:10pt;line-height:1.5}main{max-width:none;padding:0}
+h1{font-size:21pt}h1 span{font-size:13pt}.contact{font-size:9.3pt;margin-bottom:10px}.intro{font-size:10.5pt}
+h2{font-size:12.5pt;margin:16px 0 7px}h3{font-size:10.8pt;margin:11px 0 3px}p{margin-bottom:6px}
+table{font-size:9.2pt}th{font-size:8.8pt}th,td{padding:4px 6px}.note{font-size:8.8pt}
+.pb{break-before:page;margin-top:0}.can li{padding:6px 0}.can span{font-size:9.6pt}.can a{font-size:9pt}ul li{margin-bottom:2px}h3{margin:9px 0 2px}tr,h3{break-inside:avoid;break-after:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>김다운 <span>AI 서비스 개발자</span></h1>
+<p class="contact">naluteo89@gmail.com · <a href="https://github.com/naluteo89-sketch">github.com/naluteo89-sketch</a> · <a href="https://kimdaun98y.notion.site/3cd651db82fb801392cff0e96b79994c">Notion 포트폴리오</a> · <a href="https://youhowmuch.beefalo-tiaki.ts.net/">하우머치 데모</a></p>
+<p class="intro">AI 분석 API와 생성형 영상, 웹·앱 서비스를 만들어 왔습니다. 회사 업무 5건 중 4건은 납품 완료했고, 납품 후 유지보수까지 맡고 있습니다.</p>
+
+<h2>할 수 있는 일</h2>
+<ol class="can">
+ <li><b>AI 분석 서버(API) 개발</b><span>사진을 받아 분석 결과를 돌려주는 서버를 만들고, 동시 요청·오류·비용까지 관리합니다.</span><a href="#a1">부록 1</a></li>
+ <li><b>공공데이터로 AI 결과 검증</b><span>공개된 정답 데이터와 비교해 AI 판정을 직접 재고, 숫자로 개선합니다.</span><a href="#a2">부록 2</a></li>
+ <li><b>Unity 앱 개발·배포</b><span>태블릿·VR 헤드셋 앱을 만들어 APK로 배포하고, 사용 안내서까지 만듭니다.</span><a href="#a3">부록 3</a></li>
+ <li><b>납품 후 유지보수</b><span>쓰면서 드러난 느린 곳을 찾아 구조를 바꿔 속도를 올립니다.</span><a href="#a4">부록 4</a></li>
+ <li><b>웹 서비스·안드로이드 앱 개발</b><span>로그인·결제가 되는 서비스를 서버부터 화면, 배포까지 만듭니다.</span><a href="#a5">부록 5</a></li>
+ <li><b>생성형 AI 이미지·영상 제작</b><span>전시·영상·박물관용 결과물을 만들어 납품합니다.</span><a href="#a6">부록 6</a></li>
+</ol>
+
+<h2>기술</h2>
+<dl>
+ <dt>언어</dt><dd>Python, Java, JavaScript, Kotlin, C#</dd>
+ <dt>서버</dt><dd>Flask, FastAPI, Spring Boot, MySQL, SQLite, Docker</dd>
+ <dt>화면·앱</dt><dd>Next.js, Android(Jetpack Compose), Unity, Meta Quest 3</dd>
+ <dt>AI·영상</dt><dd>OpenAI API, RAG, ComfyUI, OpenCV, PaddleOCR, FFmpeg</dd>
+</dl>
+
+<h2>학력·교육</h2>
+<ul>
+ <li>광주대학교 융합소프트웨어학과 졸업 (4년제 학사)</li>
+ <li>스마트인재개발원 교육 과정 수료 (2023.03 ~ 10)</li>
+ <li>AI·Python·머신러닝 교육 과정 수료 (2026.08 ~ 09)</li>
+</ul>
+
+<h2 class="pb">부록: 근거</h2>
+<h3 id="a1">부록 1. AI 분석 서버 개발</h3>
+<ul>
+ <li><b>뷰티 AI 플랫폼 (회사)</b> 셀피로 피부 상태를 점수화하는 API와, 화장품 라벨 사진에서 전성분을 읽는 API 2종을 만들었습니다. AI는 보이는 것만 답하고 점수는 서버 규칙이 계산하게 해서, 같은 사진이면 같은 결과가 나오게 했습니다.</li>
+ <li>요청이 몰릴 때를 대비해 동시 처리 상한을 두고, 넘치면 바로 재시도를 안내하게 했습니다. 비정상 파일 차단과 오류 응답 형식도 정리했습니다.</li>
+ <li><b>BuBot (개인)</b> 아파트 시세 챗봇에 하루·월 사용 비용 한도를 두어 비용을 관리했습니다.</li>
+</ul>
+<h3 id="a2">부록 2. 공공데이터로 AI 결과 검증</h3>
+<ul>
+ <li><b>피부 판정</b> 판정 기준이 없어 AI Hub에 공개된 피부 사진과 전문가 판정 등급(107명)을 정답으로 삼았습니다. 고칠 때마다 다시 재서 잡티 판정 일치도를 0.55에서 0.78로 올렸고, 같은 데이터로 모델을 비교해 비용을 1/20로 줄였습니다.</li>
+ <li><b>라벨 인식</b> 공공데이터 라벨 샘플 29개의 성분을 모두 읽어 냈습니다.</li>
+ <li><b>모델 교체 검토</b> 사내 로컬 LLM으로 바꿀 수 있는지 얼굴·라벨 사진 각 100장으로 교차 비교했고, 정확도는 비슷하지만 느리다는 결과로 기준표 보정 후 교체하자고 정리했습니다.</li>
+ <li><b>BuBot</b> 공공 아파트 매매가 통계(전국 245개 지역, 176개월)를 원본 그대로 두고 계산은 코드가 하게 했으며, 답변마다 원본 행 번호를 출처로 붙였습니다.</li>
+</ul>
+<h3 id="a3">부록 3. Unity 앱 개발·배포</h3>
+<ul>
+ <li><b>SKIN LENS (회사, 태블릿 앱)</b> 피부 분석 API를 사용자가 직접 쓰는 앱입니다. 얼굴 가이드와 자동 촬영, 흐리거나 먼 사진을 다시 찍을지 고르는 창, 점수를 깎은 이유 표시, 갤러리 저장과 QR로 휴대폰에 받기, 서버 주소 설정, 상황별 오류 안내를 넣었습니다.</li>
+ <li>태블릿용 APK로 시험판(v26)을 배포하고 시연 영상과 3쪽짜리 사용 안내서를 만들었습니다. 휴대폰에서 화면이 겹치는 문제는 화면 비율에 맞춰 배치를 바꾸도록 고쳐 v27로 올렸습니다.</li>
+ <li><b>CO-SHOW 2026 (회사)</b> 전시용 360° 이미지를 Meta Quest 3에서 보는 Unity 뷰어를 만들었습니다.</li>
+ <li><b>Silkroad (개인)</b> 태블릿에 그린 그림을 AI가 회화풍으로 바꾸고 QR로 공유하는 체험 앱을 만들었습니다.</li>
+</ul>
+<h3 id="a4">부록 4. 납품 후 유지보수</h3>
+<ul>
+ <li><b>뷰티 AI 플랫폼</b> 납품 후 유지보수를 맡아 성능을 끌어올렸습니다. 요청이 줄을 서던 구조를 동시 처리로 바꿔 동시 40건 기준 응답 시간을 약 30초에서 14초로 줄였고, 라벨 글자 인식 엔진을 PaddleOCR로 바꿔 장당 17초를 4초 안쪽으로 줄였습니다. 모델마다 다른 답 형식도 하나로 맞춰 비교가 어긋나지 않게 했습니다.</li>
+ <li><b>you_HOWMUCH</b> 상품 전체를 한 번에 내려받던 목록을 나눠 보내도록 바꿔 페이지 크기를 10.7MB에서 116KB로 줄였습니다.</li>
+ <li><b>ImgPls</b> 현장 GPU 서버가 꺼지면 모두 실패하던 구조를 클라우드로 옮겨 장비 상태와 관계없이 동작하게 했습니다.</li>
+</ul>
+<h3 id="a5">부록 5. 웹 서비스·안드로이드 앱 개발</h3>
+<ul>
+ <li><b><a href="https://github.com/naluteo89-sketch/I_sell_a_store_demo">you_HOWMUCH</a> (개인, 진행 중)</b> 유튜브 리뷰 영상 속 상품을 모은 쇼핑몰입니다. 영상 2,488개에서 상품 13,709개를 자동으로 모았고, 웹(Next.js)·서버(Spring Boot, MySQL)·안드로이드 앱(Kotlin)을 직접 만들었습니다. 로그인, 카카오페이 테스트 결제, 포인트·환불까지 구현하고 Docker로 배포해 데모 사이트를 운영하고 있습니다.</li>
+ <li><b><a href="https://github.com/naluteo89-sketch/news_Moa">news_Moa</a> (개인)</b> 네이버 뉴스 기사별 논조와 키워드를 보여 주는 웹 서비스입니다. 외부 주소 요청으로 내부망에 접근하는 보안 위험을 막았습니다.</li>
+ <li><b><a href="https://github.com/naluteo89-sketch/smart-crawler-extension">스마트 크롤러</a> (개인)</b> 항목 하나를 클릭하면 같은 모양의 목록을 모두 모으는 Chrome 확장입니다.</li>
+</ul>
+<h3 id="a6">부록 6. 생성형 AI 이미지·영상 제작</h3>
+<div class="scroll"><table>
+ <thead><tr><th>프로젝트</th><th>만든 것</th><th>결과</th></tr></thead>
+ <tbody>
+  <tr><td>CO-SHOW 2026</td><td>사진 한 장으로 만든 360° 이미지</td><td>납품 완료</td></tr>
+  <tr><td>5·18 인서트컷</td><td>4K 원본에서 학생만 지운 빈 교실 영상, 칠판 글씨는 원본 유지</td><td>납품 완료</td></tr>
+  <tr><td>고흥 분청</td><td>박물관 대기 화면용 컷신 (업무지원)</td><td>납품 완료</td></tr>
+  <tr><td>세상을 그리는 소년</td><td>원화 12장으로 만든 XR 오프닝 영상 (업무지원)</td><td>검토 의견 3건 반영 시안 제출 (진행 중)</td></tr>
+ </tbody>
+</table></div>
+<p class="note">회사 업무는 발주처와 원본 자료를 공개하지 않습니다.</p>
+</main>
+</body>
+</html>
