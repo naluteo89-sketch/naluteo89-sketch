@@ -75,4 +75,5 @@ Clients and source material for company work are confidential. Work notes (Korea
 ## Education
 
 - B.S. in Convergence Software, Gwangju University
+- Training course at Smart Talent Development Institute (스마트인재개발원), completed (Mar – Oct 2023)
 - AI, Python and machine learning training course (Aug – Sep 2026)
