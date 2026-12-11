@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>김다운 인재 프로필</title>
+<meta name="claude:search" content="채용 담당자가 한 화면에서 훑어보도록 정리한 AI 서비스 개발자 프로필 페이지. 핵심 수치, 2026년 10~12월 업무 타임라인, 회사 업무 5건과 개인 프로젝트 6건, 검증 근거, 기술 스택, 학력과 용어 풀이를 담음. 하늘색 상단 띠와 인사기록카드 모양의 일러스트가 있는 이력서·포트폴리오 요약 페이지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap">
+<style>
+/* VOICE work: 채용 담당자가 1분 안에 판단하는 인사 서류
+   IDEA 인사기록카드 + 업무 기록부: 사실·기간·숫자 중심
+   PICTURE 상단 인사기록카드 일러스트 + 2026.10~12 업무 타임라인(실제 날짜 비율)
+   COLOUR 하늘 #4fb3e8 띠, 흰 바탕, 잉크 #10223a, 주황 #ff7a1a는 성과 수치에만
+   TYPE Outfit(숫자) + IBM Plex Sans KR(본문)
+   LAYOUT 노트북: 띠 안 좌측 소개·수치, 우측 카드 / 아래 전폭 타임라인. 휴대폰: 제목, 카드, 수치, 타임라인 순 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f0f8);--sub:light-dark(#4a5b70,#a9b8c9);--sky:light-dark(#4fb3e8,#123a57);--skyink:light-dark(#0b2236,#eaf5fc);--or:light-dark(#e0610a,#ff9a4d);--line:light-dark(#d8e2ec,#24364a);--panel:light-dark(#f2f8fc,#102236);--co:light-dark(#10223a,#7cc7f0);--pe:light-dark(#ff7a1a,#ff9a4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.num{font-family:Outfit,"IBM Plex Sans KR",sans-serif;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px}
+.lead{color:var(--sub);margin-bottom:22px;max-width:68ch}
+.top{background:var(--sky);color:var(--skyink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.role{font-weight:600;font-size:18px;margin:0 0 6px}
+.say{font-size:18px;max-width:40em;margin-bottom:18px}
+.contact{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin-bottom:22px}
+.contact a{font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:1100px) and (min-width:861px),(max-width:520px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi div{background:color-mix(in srgb,var(--bg) 88%,transparent);color:var(--ink);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font-size:clamp(22px,2.4vw,28px);line-height:1.1;color:var(--or);white-space:nowrap}
+.kpi span{font-size:13.5px;color:var(--sub)}
+.card{width:100%;max-width:440px;justify-self:end}
+.card svg{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 0 rgba(16,34,58,.18))}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px)}
+nav.toc a{flex:none;padding:10px 12px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--panel);outline:2px solid transparent}
+.scroll{overflow-x:auto}
+.tl{border:1px solid var(--line);border-radius:12px;padding:18px clamp(12px,2vw,24px) 14px;background:var(--panel)}
+.tlh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;margin-bottom:12px;font-size:14px;color:var(--sub)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px}
+.lg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.row{display:grid;grid-template-columns:11.5em minmax(0,1fr);gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.row .nm{font-size:14.5px;font-weight:600;line-height:1.3}
+.row .nm small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.trk{position:relative;height:26px}
+.bar{position:absolute;top:3px;height:20px;border-radius:5px;background:var(--co);color:var(--bg);font-size:13px;line-height:20px;padding:0 8px;white-space:nowrap;overflow:hidden}
+.bar.open{background:linear-gradient(90deg,var(--co) 70%,color-mix(in srgb,var(--co) 25%,transparent))}
+.bar.fade{background:linear-gradient(90deg,var(--co) 55%,transparent)}
+.dot{position:absolute;top:19px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--pe);border:2px solid var(--panel)}
+.dot em{position:absolute;left:50%;transform:translateX(-50%);font-style:normal;font-size:12.5px;white-space:nowrap;color:var(--ink)}
+.ticks{position:relative;height:20px;margin-left:calc(11.5em + 12px);font-size:13px;color:var(--sub)}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.today{position:absolute;top:0;bottom:0;border-left:2px dashed var(--or)}
+.tlnote{font-size:13px;color:var(--sub);margin-top:10px}
+.chk{width:100%;border-collapse:collapse}
+.chk th,.chk td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+.chk th{font-size:14px;color:var(--sub);font-weight:500}
+.chk td:first-child{font-weight:600;white-space:nowrap}
+.ok{display:inline-block;font-size:13px;font-weight:600;color:var(--or);white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.pj{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--bg);display:flex;flex-direction:column}
+.pj .meta{font-size:13.5px;color:var(--sub);margin-bottom:8px}
+.pj dl{margin:6px 0 0;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:6px 10px;font-size:15px}
+.pj dt{color:var(--sub);font-weight:500}
+.pj dd{margin:0}
+.pj .res{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-weight:600}
+.pj .res b{color:var(--or)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--panel);margin-left:6px;vertical-align:2px;white-space:nowrap}
+table.list{width:100%;border-collapse:collapse;font-size:15px}
+table.list th,table.list td{text-align:left;vertical-align:top;padding:11px 10px;border-bottom:1px solid var(--line)}
+table.list th{font-size:14px;color:var(--sub);font-weight:500}
+table.list td b{color:var(--or)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;counter-reset:s}
+.how div{border-top:3px solid var(--sky);padding-top:10px}
+.how h3{font-size:17px}
+.how p{font-size:15px;color:var(--sub)}
+.stk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.stk div{background:var(--panel);border-radius:10px;padding:14px 16px}
+.stk h3{font-size:16px}
+.stk p{font-size:15px;margin:0}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:4px 24px;margin:0}
+.gl div{padding:10px 0;border-bottom:1px solid var(--line)}
+.gl dt{font-weight:600}
+.gl dd{margin:2px 0 0;color:var(--sub);font-size:15px}
+.foot{background:var(--sky);color:var(--skyink)}
+.foot .links{display:flex;flex-wrap:wrap;gap:10px}
+.foot .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--bg);color:var(--ink);font-weight:600;text-decoration:none}
+.foot .links a:focus-visible{outline:3px solid var(--or)}
+.small{font-size:13.5px;color:var(--sub)}
+.foot .small{color:inherit;opacity:.85;margin-top:14px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.card{justify-self:start;max-width:380px;order:-1}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:2px}.ticks{margin-left:0}.dot em{display:none}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.2em;white-space:normal!important}.stack td::before{content:attr(data-l);float:inline-start;width:5.8em;margin-inline-start:-6.2em;color:var(--sub);font-weight:500;font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.bar{animation:grow .7s ease-out both}@keyframes grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top band">
+ <div class="in hero">
+  <div>
+   <h1>김다운</h1>
+   <p class="role">AI 서비스 개발자 · 신입 · 광주대학교 융합소프트웨어학과 졸업</p>
+   <p class="say">생성형 AI로 서비스를 빠르게 만들고, AI가 틀릴 수 있는 부분은 코드 규칙과 테스트로 막아 결과를 숫자로 확인하는 개발자. 2026년 10월부터 회사 업무 5건과 개인 프로젝트 6건을 기획부터 테스트까지 직접 수행.</p>
+   <div class="contact">
+    <span>이메일 <a href="mailto:naluteo89@gmail.com">naluteo89@gmail.com</a></span>
+    <a href="https://github.com/naluteo89-sketch">GitHub</a>
+    <a href="https://kimdaun98y.notion.site/3cd651db82fb801392cff0e96b79994c">Notion 포트폴리오</a>
+   </div>
+   <div class="kpi">
+    <div><b class="num">80→100%</b><span>챗봇 답변 정확도 (30문항)</span></div>
+    <div><b class="num">1/20</b><span>피부 분석 AI 비용 절감</span></div>
+    <div><b class="num">191개</b><span>자동 테스트 전부 통과</span></div>
+    <div><b class="num">11건</b><span>회사 업무 5 + 개인 6</span></div>
+   </div>
+  </div>
+  <div class="card" aria-hidden="true">
+   <svg viewBox="0 0 440 300" role="img">
+    <defs>
+     <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef6fb"/></linearGradient>
+     <linearGradient id="av" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fb3e8"/><stop offset="1" stop-color="#1f7fb8"/></linearGradient>
+     <pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#10223a" opacity=".16"/></pattern>
+    </defs>
+    <rect x="34" y="26" width="392" height="262" rx="16" fill="#10223a" opacity=".9" transform="rotate(4 230 157)"/>
+    <rect x="14" y="10" width="400" height="270" rx="16" fill="url(#pg)"/>
+    <rect x="14" y="10" width="400" height="46" rx="16" fill="#10223a"/>
+    <rect x="14" y="40" width="400" height="16" fill="#10223a"/>
+    <text x="34" y="40" fill="#ffffff" font-family="IBM Plex Sans KR,sans-serif" font-size="16" font-weight="600">인사기록카드</text>
+    <text x="394" y="40" fill="#4fb3e8" font-family="Outfit,sans-serif" font-size="14" font-weight="600" text-anchor="end">2026.12</text>
+    <rect x="34" y="74" width="104" height="128" rx="10" fill="url(#av)"/>
+    <rect x="34" y="74" width="104" height="128" rx="10" fill="url(#ht)"/>
+    <text x="86" y="152" fill="#ffffff" font-family="Outfit,sans-serif" font-size="44" font-weight="700" text-anchor="middle">DW</text>
+    <g font-family="IBM Plex Sans KR,sans-serif" font-size="13" fill="#4a5b70">
+     <text x="160" y="92">직무</text><text x="160" y="124">강점</text><text x="160" y="156">검증</text><text x="160" y="188">학습</text>
+    </g>
+    <g font-family="IBM Plex Sans KR,sans-serif" font-size="14" font-weight="600" fill="#10223a">
+     <text x="204" y="92">AI 서비스 개발</text><text x="204" y="124">LLM · 영상 생성</text><text x="204" y="156">테스트 191개</text><text x="204" y="188">TIL 42개 기록</text>
+    </g>
+    <g stroke="#d8e2ec"><line x1="160" y1="102" x2="394" y2="102"/><line x1="160" y1="134" x2="394" y2="134"/><line x1="160" y1="166" x2="394" y2="166"/><line x1="160" y1="198" x2="394" y2="198"/></g>
+    <g transform="translate(34 222)">
+     <rect width="360" height="38" rx="8" fill="#f2f8fc"/>
+     <g fill="#10223a"><rect x="12" y="13" width="70" height="12" rx="3"/><rect x="88" y="13" width="44" height="12" rx="3"/><rect x="138" y="13" width="62" height="12" rx="3"/></g>
+     <rect x="206" y="13" width="54" height="12" rx="3" fill="#ff7a1a"/>
+    </g>
+    <g transform="translate(366 196) rotate(-14)">
+     <circle r="34" fill="none" stroke="#ff7a1a" stroke-width="3"/><circle r="27" fill="none" stroke="#ff7a1a" stroke-width="1.5"/>
+     <text y="5" text-anchor="middle" font-family="IBM Plex Sans KR,sans-serif" font-size="14" font-weight="700" fill="#ff7a1a">검증완료</text>
+    </g>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="toc" aria-label="목차"><div class="scroll">
+ <a href="#timeline">업무 타임라인</a><a href="#check">채용 체크포인트</a><a href="#work">회사 업무</a><a href="#personal">개인 프로젝트</a><a href="#how">일하는 방식</a><a href="#skill">기술·학력</a><a href="#terms">용어 풀이</a>
+</div></nav>
+
+<main>
+<section class="band" id="timeline"><div class="in">
+ <h2>2026년 10월부터 회사 업무와 개인 프로젝트를 병행</h2>
+ <p class="lead">막대는 회사 업무 기간, 주황 점은 개인 프로젝트의 최근 GitHub 업데이트일. 가로 길이는 실제 날짜 비율.</p>
+ <div class="tl">
+  <div class="tlh"><div class="lg"><span><i style="background:var(--co)"></i>회사 업무 기간</span><span><i style="background:var(--pe);border-radius:50%;width:10px"></i>개인 프로젝트</span><span><i style="background:none;border-left:2px dashed var(--or);width:2px;border-radius:0"></i>오늘 12.11</span></div><span>2026.10.01 – 12.11</span></div>
+  <div id="rows"></div>
+  <div class="ticks" id="ticks"></div>
+  <p class="tlnote">고흥 분청(업무지원)은 기간 기록이 없어 막대에서 제외. 5·18 인서트컷은 종료일 기록이 없어 끝을 흐리게 표시. 이전 과정: AI·Python·머신러닝·바이브 코딩 교육 수료(2026.08~09).</p>
+ </div>
+</div></section>
+
+<section class="band" id="check" style="background:var(--panel)"><div class="in">
+ <h2>채용 관점 체크포인트 5가지 모두 근거 확인</h2>
+ <p class="lead">서류 검토에서 자주 보는 항목별로, 포트폴리오 안의 확인 가능한 근거를 연결.</p>
+ <div class="scroll"><table class="chk stack">
+  <thead><tr><th>항목</th><th>확인 내용</th><th>근거</th><th>판단</th></tr></thead>
+  <tbody>
+   <tr><td>직무 적합성</td><td>LLM(OpenAI)·RAG·이미지/영상 생성 AI를 실제 서비스와 API로 구현</td><td>BuBot 챗봇, 피부·라벨 분석 API 2종, 360° 이미지 도구</td><td><span class="ok">확인</span></td></tr>
+   <tr><td>실무 경험</td><td>회사 업무 5건 수행, 전시·박물관·영상 등 실제 납품 용도</td><td>CO-SHOW 2026 전시, 5·18 영상, 고흥 분청 박물관 컷신</td><td><span class="ok">확인</span></td></tr>
+   <tr><td>성과의 객관성</td><td>결과를 눈대중이 아닌 수치로 비교·보고</td><td>정확도 80→100%, 일치도 0.55→0.78, 비용 1/20</td><td><span class="ok">확인</span></td></tr>
+   <tr><td>품질·책임감</td><td>테스트를 먼저 만들고 수정, 종료 후에도 유지보수</td><td>자동 테스트 191개, API 테스트 10종, 종료 후 유지보수(11/19~23)</td><td><span class="ok">확인</span></td></tr>
+   <tr><td>문서화·성장성</td><td>문제·원인·조치를 표로 기록, 매일 학습 기록</td><td>업무정리 PPTX 6종, 트러블슈팅 표, TIL 42개</td><td><span class="ok">확인</span></td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<section class="band" id="work"><div class="in">
+ <h2>회사 업무 5건: 문제를 숫자로 확인하고 해결</h2>
+ <p class="lead">발주처·원본 자료는 비공개. 각 카드는 업무 내용, 부딪힌 문제, 해결 방법, 결과 순서.</p>
+ <div class="grid2" id="works"></div>
+</div></section>
+
+<section class="band" id="personal" style="background:var(--panel)"><div class="in">
+ <h2>개인 프로젝트 6건: 공개 저장소와 테스트로 확인 가능</h2>
+ <p class="lead">모든 코드는 GitHub 공개. 프로젝트 이름을 누르면 저장소 또는 데모로 이동.</p>
+ <div class="scroll"><table class="list stack">
+  <thead><tr><th>프로젝트</th><th>무엇을 만들었나</th><th>핵심 성과</th><th>확인 방법</th></tr></thead>
+  <tbody id="pers"></tbody>
+ </table></div>
+</div></section>
+
+<section class="band" id="how"><div class="in">
+ <h2>일하는 방식: 지킬 것은 원본으로, 판단은 수치로</h2>
+ <p class="lead">모든 프로젝트에 공통으로 적용한 5가지 원칙.</p>
+ <div class="how">
+  <div><h3>지킬 것은 원본 유지</h3><p>칠판 글씨, 현수막 한글, 8K 바탕 사진처럼 바뀌면 안 되는 부분은 AI가 다시 그리지 않게 함</p></div>
+  <div><h3>AI는 관찰, 결정은 코드</h3><p>AI는 보이는 것만 답하고 점수·계산은 정해진 규칙으로. 같은 입력이면 같은 결과</p></div>
+  <div><h3>눈이 아닌 수치로 확인</h3><p>정답 데이터, 프레임 수, 깜빡임, 광택 비율 등 합격 기준을 먼저 정함</p></div>
+  <div><h3>기준을 먼저 합의</h3><p>최종 용도(전시, 3D 합성, 대기 화면)와 레퍼런스를 먼저 확인해 재작업 감소</p></div>
+  <div><h3>반복은 자동화</h3><p>설정 파일과 배치 스크립트로 여러 컷을 동시 생성, 시안 번호와 변경점 기록</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="skill" style="background:var(--panel)"><div class="in">
+ <h2>기술 스택과 학력</h2>
+ <p class="lead">실제 프로젝트에서 사용한 기술만 기재.</p>
+ <div class="stk">
+  <div><h3>AI</h3><p>OpenAI API(이미지 입력·구조화 출력), RAG, ComfyUI·Comfy Cloud, FLUX.2, 로컬 LLM(vLLM), PaddleOCR</p></div>
+  <div><h3>백엔드</h3><p>Python, FastAPI, Flask, aiohttp, Java Spring Boot, Node.js, MySQL, SQLite</p></div>
+  <div><h3>프론트·앱·XR</h3><p>Next.js, React, HTML/CSS/JS, Android(Kotlin·Compose), Unity 6, Meta Quest 3</p></div>
+  <div><h3>영상·데이터·테스트</h3><p>FFmpeg, OpenCV, MediaPipe, AI Hub 공공데이터, unittest, Playwright, Docker, Linux</p></div>
+  <div><h3>학력</h3><p>광주대학교 융합소프트웨어학과 졸업(4년제 학사). C·Python, 자료구조, 컴퓨터 구조, 리눅스, 네트워크, IoT</p></div>
+  <div><h3>교육</h3><p>AI 개념, Python·머신러닝(Pandas·NumPy·Matplotlib), 바이브 코딩 과정 수료(2026.08~09)</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="terms"><div class="in">
+ <h2>용어 풀이</h2>
+ <p class="lead">비개발 직군 검토자를 위한 짧은 설명.</p>
+ <dl class="gl">
+  <div><dt>LLM</dt><dd>ChatGPT 같은 대화형 AI 모델</dd></div>
+  <div><dt>RAG</dt><dd>AI가 답하기 전에 자료를 먼저 찾아 근거로 쓰게 하는 방식</dd></div>
+  <div><dt>API</dt><dd>앱·웹이 기능을 가져다 쓰도록 만든 서버 창구</dd></div>
+  <div><dt>자동 테스트</dt><dd>코드를 고칠 때마다 기존 기능이 그대로인지 프로그램이 대신 확인</dd></div>
+  <div><dt>ComfyUI</dt><dd>이미지·영상 생성 AI를 단계별로 연결해 쓰는 도구</dd></div>
+  <div><dt>OCR</dt><dd>사진 속 글자를 텍스트로 읽어 내는 기술</dd></div>
+  <div><dt>4K · 8K</dt><dd>가로 약 4천·8천 픽셀의 고해상도 영상·이미지</dd></div>
+  <div><dt>XR · Quest 3</dt><dd>가상·혼합현실 체험과 이를 보는 헤드셋 기기</dd></div>
+  <div><dt>순위 상관(일치도)</dt><dd>AI 판정 순서가 전문가 판정 순서와 얼마나 같은지. 1에 가까울수록 일치</dd></div>
+ </dl>
+</div></section>
+</main>
+
+<footer class="foot band"><div class="in">
+ <h2>더 자세한 자료</h2>
+ <p>프로젝트별 상세 기록, 화면 이미지, 학습 일지는 아래 링크에서 확인 가능.</p>
+ <div class="links">
+  <a href="https://kimdaun98y.notion.site/3cd651db82fb801392cff0e96b79994c">Notion 포트폴리오</a>
+  <a href="https://github.com/naluteo89-sketch">GitHub 프로필</a>
+  <a href="https://github.com/naluteo89-sketch/naluteo89-sketch/tree/main/work-notes">회사 업무 정리 자료</a>
+  <a href="https://youhowmuch.beefalo-tiaki.ts.net/">하우머치 데모</a>
+ </div>
+ <p class="small">연락처 naluteo89@gmail.com · 출처: GitHub 프로필 README, work-notes 업무정리, Notion 포트폴리오(2026.12.11 기준). 세상을 그리는 소년 길이는 최신 업무정리(v18, 58.9초) 기준이며 Notion은 이전 시안(v16, 58.7초) 표기.</p>
+</div></footer>
+
+<script>
+{
+const D0=Date.UTC(2026,9,1),D1=Date.UTC(2026,11,11),span=D1-D0;
+const pct=(m,d)=>((Date.UTC(2026,m-1,d)-D0)/span*100).toFixed(2);
+const bars=[
+ {n:'CO-SHOW 2026',s:'360° VR 전시 콘텐츠',a:[10,19],b:[11,10],t:'10.19 – 11.10'},
+ {n:'뷰티 AI 플랫폼',s:'피부·라벨 분석 API → 앱',a:[10,28],b:[12,11],t:'10.28 – 진행 중',c:'open'},
+ {n:'5·18 인서트컷',s:'4K 영상 학생 제거',a:[10,29],b:[11,30],t:'10.29 – 종료',c:'fade'},
+ {n:'세상을 그리는 소년',s:'XR 오프닝 시네마틱',a:[12,1],b:[12,11],t:'12.01 –',c:'open'}];
+const dots=[['BuBot',10,23],['ImgPls',10,23],['news_Moa',11,5],['스마트 크롤러',11,11],['you_HOWMUCH',11,26]];
+let h=bars.map(r=>`<div class="row"><div class="nm">${r.n}<small>${r.s}</small></div><div class="trk"><div class="today" style="left:100%"></div><div class="bar ${r.c||''}" style="left:${pct(...r.a)}%;width:${(pct(...r.b)-pct(...r.a)).toFixed(2)}%">${r.t}</div></div></div>`).join('');
+h+=`<div class="row"><div class="nm">개인 프로젝트<small>최근 업데이트일 · 6건 중 5건</small></div><div class="trk" style="height:52px">${dots.map((d,i)=>`<span class="dot" style="left:${pct(d[1],d[2])}%" title="${d[0]} ${d[1]}.${d[2]}"><em style="top:${i%2?'16px':'-19px'}">${i===1?'':i===0?'BuBot · ImgPls':d[0]}</em></span>`).join('')}</div></div>`;
+document.getElementById('rows').innerHTML=h;
+document.getElementById('ticks').innerHTML=[[10,1,'10월'],[11,1,'11월'],[12,1,'12월']].map(t=>`<span style="left:${pct(t[0],t[1])}%">${t[2]}</span>`).join('');
+
+const works=[
+ {n:'CO-SHOW 2026 · 360° VR 콘텐츠',m:'10.19 – 11.10 · 전시용 · 주요 업무',w:'사진 한 장을 Meta Quest 3 헤드셋용 360° 이미지로 만드는 웹 제작 도구와 뷰어',p:'모니터에선 선명한데 헤드셋에선 흐림, 360° 이음새에 세로선',s:'헤드셋 시점을 시뮬레이션해 원인을 이미지 해상도로 특정, 이음새 부분만 다시 생성',r:'<b>8K(8192×4096)</b> 확정, 이음새 색 차이 <b>4.5배 → 1.23배</b>',k:'Python · ComfyUI · FLUX.2 · Unity'},
+ {n:'뷰티 AI 플랫폼 · 분석 API 2종',m:'10.28 – 진행 중 · 주요 업무',w:'셀피로 피부 상태 점수화, 화장품 라벨 사진에서 전성분 인식. 이후 태블릿 앱(SKIN LENS) 제작',p:'판정 기준이 없었고, AI에 점수를 맡기면 같은 사진도 매번 점수가 다름',s:'AI는 관찰만, 점수는 서버 규칙으로 계산. 공공데이터 전문가 판정 107명분과 비교',r:'일치도 <b>0.55 → 0.78</b>, 비용 <b>1/20</b>, 동시 요청 응답 <b>29.6초 → 14.2초</b>',k:'Flask · OpenAI · OpenCV · PaddleOCR'},
+ {n:'5·18 인서트컷 · 4K 영상 편집',m:'10.29 – 종료 · 주요 업무',w:'교실 장면 학생을 AR 캐릭터로 바꾸기 위해 4K 원본에서 학생만 지운 빈 교실 영상',p:'AI로 지우면 화면이 깜빡이고 칠판 글씨까지 바뀜',s:'학생 없는 순간의 실제 화면을 조합한 배경판을 카메라 움직임에 맞춰 덮음',r:'<b>8,362프레임</b> 원본과 일치, 깜빡임 <b>0.138 → 0.116</b>, 칠판 글씨 원본 유지',k:'FFmpeg · OpenCV · ComfyUI'},
+ {n:'세상을 그리는 소년 · XR 오프닝 영상',m:'12.01 – · 업무지원',w:'원화 12장으로 약 1분 길이 XR 체험 오프닝 시네마틱(13컷) 제작',p:'컷 전환마다 화면 크기가 튀고 같은 장면이 최대 9.5초 반복, 그림체 변화',s:'컷마다 독립 생성하는 하드컷 구조로 변경, 기준 컷 화풍으로 입력 이미지 통일, 동시 생성 스크립트 작성',r:'<b>58.9초</b> 시안(v18), 광택 차이 <b>2.7% → 0.14%</b>, 반복 <b>9.5초 → 0</b>',k:'ComfyUI · Comfy Cloud API · FFmpeg'},
+ {n:'고흥 분청 · 박물관 컷신',m:'업무지원',w:'분청사기 박물관 대기 화면용 약 20초 컷신(흙 회오리 → 우주 전환)',p:'넓은 컨셉이라 방향이 늦게 정해지고, 세로 고해상도 직접 생성은 무거움',s:'작게 작업 후 2배 업스케일, 반복 재생 이음매의 중복 프레임 제거',r:'세로 <b>1920×2400</b> 출력, 검토 2회 반영 후 <b>최종 우주 이미지 채택</b>',k:'ComfyUI · Qwen Image Edit · RealESRGAN'}];
+document.getElementById('works').innerHTML=works.map(w=>`<article class="pj"><h3>${w.n}</h3><div class="meta">${w.m}</div><dl><dt>업무</dt><dd>${w.w}</dd><dt>문제</dt><dd>${w.p}</dd><dt>해결</dt><dd>${w.s}</dd><dt>기술</dt><dd>${w.k}</dd></dl><div class="res">${w.r}</div></article>`).join('');
+
+const pers=[
+ ['BuBot','https://github.com/naluteo89-sketch/BuBot','대표','근거와 출처를 보여 주는 아파트 매매가 AI 챗봇','정확도 <b>80% → 100%</b>, 비용 93% 절감','자동 테스트 191개'],
+ ['you_HOWMUCH','https://youhowmuch.beefalo-tiaki.ts.net/','진행 중','유튜브 리뷰 영상 속 상품을 모은 쇼핑몰(웹 + 안드로이드 앱), 카카오페이 결제','상품 <b>13,709개</b> 자동 수집, 페이지 10.7MB → <b>116KB</b>','백엔드 테스트 6개, 테스트 결제'],
+ ['news_Moa','https://github.com/naluteo89-sketch/news_Moa','','네이버 뉴스 기사별 긍정·부정 분위기와 핵심 키워드 분석','페이지당 AI 호출 <b>1회</b>, 본문 추출 7/7','점검 스크립트 20건 조사'],
+ ['ImgPls','https://github.com/naluteo89-sketch/ImgPls','','인물 사진을 새 배경에 합성해 QR로 전달하는 행사장 키오스크','현장 GPU → <b>클라우드 전환</b>','API 테스트 10종'],
+ ['스마트 크롤러','https://github.com/naluteo89-sketch/smart-crawler-extension','','클릭 한 번으로 비슷한 항목을 모으는 Chrome 확장','수천 건이어도 AI 호출 <b>1~2회</b>','수동 검증 5항목'],
+ ['Silkroad','https://github.com/naluteo89-sketch/Silkroad','','직접 그린 그림을 실크로드 회화풍으로 바꾸는 XR 체험','6단계 체험 흐름 구현','서버 없이 도는 더미 모드']];
+document.getElementById('pers').innerHTML=pers.map(p=>`<tr><td><a href="${p[1]}"><strong>${p[0]}</strong></a>${p[2]?`<span class="tag">${p[2]}</span>`:''}</td><td>${p[3]}</td><td>${p[4]}</td><td>${p[5]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
