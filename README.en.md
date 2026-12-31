@@ -16,13 +16,12 @@ and I keep fixing issues after release, **logging every version**.
 
 | Project | What it is | Key result |
 |---|---|---|
-| 📱 [Face Assistant](https://kimdaun98y.notion.site/447651db82fb81c6a86af26260a9d80d) `Work` | Android tablet app that reads skin condition from a single face photo | Pore detection on dark photos 17% → 99% |
 | 🎙️ [Cohere STT Review](https://kimdaun98y.notion.site/43e651db82fb818ea297c4fdcc36582e) `Work` | Evaluation of a Korean real-time speech recognition model, with a test web page | CER 11.7% on 12,256 real conversation clips |
 | 🗂️ [Managing 4 Interns](https://kimdaun98y.notion.site/439651db82fb81b681c0ede2b8e71c18) `Work` | Schedule sheet, daily log rules and planning-document guidelines for an 8-week intern project | Team grew from 3 to 4 interns |
 | 🛍️ [🔗 you_HOWMUCH](https://youhowmuch.beefalo-tiaki.ts.net/) | A shop built around products shown in YouTube review videos (web + app) | 13,709 products collected from 2,488 videos, list page 10.7MB → 116KB |
 | 🎬 [5·18 Insert Cut](https://kimdaun98y.notion.site/415651db82fb81e0a09ac7adc62003b8) `Work` `In progress` | Empty-classroom 4K footage with the student removed | 8,362 frames matched, flicker 0.138 → 0.116, blackboard kept pixel-identical |
 | 🎞️ [The Boy Who Draws the World](https://kimdaun98y.notion.site/42c651db82fb81269601fca236485e6c) `Work` `In progress` | ~1-minute XR opening cinematic made from 12 concept images (ComfyUI image-to-video) | ~58.7 s draft, style gap (specular) 2.7% → 0.14%, repeated scenes 9.5 s → 0 |
-| 🧴 [Beauty AI Platform](https://kimdaun98y.notion.site/40d651db82fb814484c2d8554f49d0e4) `Work` | Two AI APIs for skin analysis and cosmetic label reading | Blemish agreement (rank correlation) 0.55 → 0.78, cost cut to 1/20 |
+| 🧴 [Beauty AI Platform](https://kimdaun98y.notion.site/40d651db82fb814484c2d8554f49d0e4) `Work` | Two AI APIs for skin analysis and cosmetic label reading, plus the Face Assistant tablet app | Blemish agreement (rank correlation) 0.55 → 0.78, cost cut to 1/20 |
 | 🏠 [BuBot](https://github.com/naluteo89-sketch/BuBot) ⭐ | Apartment price chatbot that shows its sources | Accuracy 80% → 100%, 191 automated tests |
 | 📰 [news_Moa](https://github.com/naluteo89-sketch/news_Moa) | Naver news sentiment and keyword analysis | 1 AI call per page, 7/7 article body extraction |
 | 🥽 [Pano360](https://github.com/naluteo89-sketch/co_show_2026) | A single photo to an 8K 360° image for Meta Quest 3 | 8192×4096, seam color gap 4.5× → 1.23× |
