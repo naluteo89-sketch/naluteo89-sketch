@@ -140,7 +140,7 @@ Open **Details** under each project for the background and how I solved it.
 
 </details>
 
-### 🧴 [Beauty AI Platform — AI Analysis](https://kimdaun98y.notion.site/40d651db82fb814484c2d8554f49d0e4) `Work project · 2026.10–11`
+### 🧴 [Beauty AI Platform — AI Analysis](https://kimdaun98y.notion.site/40d651db82fb814484c2d8554f49d0e4) `Work project · 2026.10–12 · Completed`
 
 > Two AI analysis APIs: one **scores skin condition from a selfie**, the other **reads the full ingredient list from a cosmetic label photo** (client names withheld, code in a private repository)
 
